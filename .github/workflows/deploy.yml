@@ -1,0 +1,44 @@
+name: Gerar e Publicar Liturgia
+
+on:
+  schedule:
+    # Roda todos os dias às 03:00 UTC (Meia-noite no horário de Brasília)
+    - cron: '0 3 * * *'
+  workflow_dispatch: # Permite rodar manualmente clicando num botão no GitHub
+
+# Permissões necessárias para publicar no GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Gerar o arquivo HTML estático
+        run: node build.js
+
+      - name: Preparar artefato para o Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
