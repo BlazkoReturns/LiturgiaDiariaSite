@@ -7,7 +7,6 @@ async function build() {
     
     const data = await response.json();
 
-    // CSS super leve embutido diretamente no HTML
     const html = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -58,28 +57,28 @@ async function build() {
     </header>
 
     <main>
-        ${data.primeiraLeitura ? `
+        ${(data.primeiraLeitura && data.primeiraLeitura.referencia) ? `
         <article class="leitura">
             <h2>Primeira Leitura</h2>
             <p class="referencia">${data.primeiraLeitura.referencia}</p>
             <p>${data.primeiraLeitura.texto}</p>
         </article>` : ''}
 
-        ${data.salmo ? `
+        ${(data.salmo && data.salmo.referencia) ? `
         <article class="leitura">
             <h2>Salmo</h2>
             <p class="referencia">${data.salmo.referencia}</p>
             <p>${data.salmo.texto}</p>
         </article>` : ''}
 
-        ${data.segundaLeitura ? `
+        ${(data.segundaLeitura && data.segundaLeitura.referencia) ? `
         <article class="leitura">
             <h2>Segunda Leitura</h2>
             <p class="referencia">${data.segundaLeitura.referencia}</p>
             <p>${data.segundaLeitura.texto}</p>
         </article>` : ''}
 
-        ${data.evangelho ? `
+        ${(data.evangelho && data.evangelho.referencia) ? `
         <article class="leitura">
             <h2>Evangelho</h2>
             <p class="referencia">${data.evangelho.referencia}</p>
